@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deepfake Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡️ Deepfake Detector</div>
+        <span class="status">AI Media Analysis</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>AI-Based Deepfake Detection</h1>
+            <p>Upload an image or video to inspect its authenticity.</p>
+        </section>
+
+        <section class="upload-card">
+            <h2>Upload Your Media</h2>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h3>Select Image or Video</h3>
+                <p>Supported formats: JPG, JPEG, PNG, MP4</p>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4"
+                    hidden
+                >
+
+                <button id="chooseBtn" class="primary-btn">
+                    Choose File
+                </button>
+            </div>
+
+            <div id="previewContainer" class="preview-container hidden">
+                <h3>Media Preview</h3>
+                <div id="mediaPreview"></div>
+                <p id="fileName"></p>
+
+                <button id="analyzeBtn" class="primary-btn">
+                    Analyze Media
+                </button>
+
+                <button id="removeBtn" class="secondary-btn">
+                    Remove File
+                </button>
+            </div>
+
+            <p id="message" class="message" role="status"></p>
+        </section>
+
+        <section id="resultSection" class="result-card hidden">
+            <h2>Detection Results</h2>
+
+            <div id="resultLabel" class="result-label"></div>
+
+            <p id="confidence"></p>
+            <p id="details"></p>
+        </section>
+
+        <section class="history-card">
+            <h2>Analysis History</h2>
+            <div id="historyList">
+                <p>Loading history...</p>
+            </div>
+            <button id="refreshHistory" class="secondary-btn">
+                Refresh History
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI-Based Deepfake Detection System</p>
+        <p>Results are dependent on the configured analysis model.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</html>
